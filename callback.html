@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>PrintReel – TikTok login</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:620px;margin:60px auto;padding:0 20px;color:#1d1d1b}code{background:#eee;padding:2px 5px;border-radius:4px}</style></head>
+<body><h1>PrintReel – TikTok login</h1>
+<p id="t">Forwarding the TikTok login to PrintReel on this computer …</p>
+<script>
+// TikTok redirects here after login (https is required). PrintReel runs locally, so hand the result
+// (code/state or error) straight on to its local callback. Nothing is stored or sent anywhere else.
+const q = location.search;
+const target = 'http://localhost:8080/oauth/callback' + q;
+if (/[?&](code|error)=/.test(q)) {
+  location.replace(target);
+  setTimeout(() => { document.getElementById('t').innerHTML =
+    'PrintReel did not answer. Is it running on <code>localhost:8080</code>? ' +
+    '<a href="' + target.replace(/"/g, '%22') + '">Try again</a>'; }, 4000);
+} else {
+  document.getElementById('t').textContent = 'This page only forwards the TikTok login to PrintReel. There is nothing to do here.';
+}
+</script></body></html>
